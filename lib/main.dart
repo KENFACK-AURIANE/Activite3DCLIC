@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:firstapp/pages/Redacteursinterface.dart';
 
 void main() {
   runApp(const MonAppli());
@@ -16,13 +17,18 @@ class MonAppli extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepOrange),
       ),
       debugShowCheckedModeBanner: false,
-      home: const PageAcceuil(),
+      home: PageAcceuil(),
     );
   }
 }
 
-class PageAcceuil extends StatelessWidget {
-  const PageAcceuil({super.key});
+class PageAcceuil extends StatefulWidget {
+  @override
+  _PageAcceuilState createState() => _PageAcceuilState();
+}
+
+class _PageAcceuilState extends State<PageAcceuil> {
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -30,10 +36,16 @@ class PageAcceuil extends StatelessWidget {
         title: Text('Magazine infos', style: TextStyle(color: Colors.white)),
         centerTitle: true,
         backgroundColor: Color.fromRGBO(235, 17, 255, 1),
-        leading: IconButton(
-          onPressed: () {},
-          icon: const Icon(Icons.menu, color: Colors.white),
-        ),
+        leading: Builder(
+          builder: (BuildContext context){
+          return  IconButton(
+              onPressed: () {
+                // _scaffoldkey.currentState!.openDrawer();
+                Scaffold.of(context).openDrawer();
+              },
+              icon: const Icon(Icons.menu, color: Colors.white),
+          );
+        },),
         actions: [
           IconButton(
             onPressed: () {},
@@ -41,6 +53,24 @@ class PageAcceuil extends StatelessWidget {
           ),
         ],
       ),
+      drawer: Builder(builder: (BuildContext context){
+        return  
+          Drawer(
+        child: ListView(
+          padding: EdgeInsets.zero,
+          children: [
+            DrawerHeader(child: Text("Magazine Infos"),),
+            ListTile(
+              title: Text("Gestion redacteurs"),
+              onTap: () {
+                Scaffold.of(context).closeDrawer();
+                Navigator.of(context).push(MaterialPageRoute(builder: (context) => Redacteursinterface()),);
+              },
+            )
+          ],
+        ),
+      );
+      },), 
       body: Column(
         mainAxisAlignment: MainAxisAlignment.start,
         children: [
