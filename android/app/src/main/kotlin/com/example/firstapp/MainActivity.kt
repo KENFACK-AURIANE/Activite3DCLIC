@@ -1,4 +1,4 @@
-package com.example.firstapp
+package com.example.activitefirebase
 
 import io.flutter.embedding.android.FlutterActivity
 

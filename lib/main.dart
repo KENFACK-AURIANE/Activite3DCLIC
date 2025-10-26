@@ -1,7 +1,11 @@
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firstapp/pages/RedacteurInfoPage.dart';
 import 'package:flutter/material.dart';
 import 'package:firstapp/pages/Redacteursinterface.dart';
 
-void main() {
+void main() async{
+  WidgetsFlutterBinding. ensureInitialized();
+  await Firebase.initializeApp();
   runApp(const MonAppli());
 }
 
@@ -35,7 +39,7 @@ class _PageAcceuilState extends State<PageAcceuil> {
       appBar: AppBar(
         title: Text('Magazine infos', style: TextStyle(color: Colors.white)),
         centerTitle: true,
-        backgroundColor: Color.fromRGBO(235, 17, 255, 1),
+        backgroundColor: Colors.pink,
         leading: Builder(
           builder: (BuildContext context){
           return  IconButton(
@@ -55,21 +59,33 @@ class _PageAcceuilState extends State<PageAcceuil> {
       ),
       drawer: Builder(builder: (BuildContext context){
         return  
-          Drawer(
-        child: ListView(
-          padding: EdgeInsets.zero,
-          children: [
-            DrawerHeader(child: Text("Magazine Infos"),),
-            ListTile(
-              title: Text("Gestion redacteurs"),
-              onTap: () {
-                Scaffold.of(context).closeDrawer();
-                Navigator.of(context).push(MaterialPageRoute(builder: (context) => Redacteursinterface()),);
-              },
-            )
-          ],
-        ),
-      );
+        Drawer(
+          
+          child: ListView(
+            padding: EdgeInsets.zero,
+            children: [
+              DrawerHeader(
+                decoration: BoxDecoration(
+                  color: Color.fromARGB(255, 241, 165, 191)
+                ),
+                child: Text("Menu de Navigation"),
+              ),
+              ListTile(
+                title: Text("Ajouter un Rédacteur"),
+                onTap: () {
+                  Scaffold.of(context).closeDrawer();
+                  Navigator.of(context).push(MaterialPageRoute(builder: (context) => Redacteursinterface()),);
+                },
+              ),ListTile(
+                title: Text("Information des redacteurs"),
+                onTap: () {
+                  Scaffold.of(context).closeDrawer();
+                  Navigator.of(context).push(MaterialPageRoute(builder: (context) => RedacteurInfoPage()),);
+                },
+              )
+            ],
+          ),
+        );
       },), 
       body: Column(
         mainAxisAlignment: MainAxisAlignment.start,
@@ -86,7 +102,7 @@ class _PageAcceuilState extends State<PageAcceuil> {
         ],
       ),
       floatingActionButton: FloatingActionButton(
-        backgroundColor: Color.fromRGBO(235, 17, 255, 1),
+        backgroundColor: Colors.pink,
         shape: const CircleBorder(),
         onPressed: () {
           showDialog(
